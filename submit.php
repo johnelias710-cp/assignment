@@ -1,21 +1,28 @@
 <?php
 // TODO: add CSRF protection (e.g. verify a token stored in session).
 
-// make sure request method is POST
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+// allow GET or POST (this file will read from the appropriate superglobal)
+if (!in_array($_SERVER['REQUEST_METHOD'], ['POST', 'GET'], true)) {
 	http_response_code(405);
-	echo '<div class="card-result"><h2>Error</h2><p class="meta">Only POST allowed.</p></div>';
+	echo '<div class="card-result"><h2>Error</h2><p class="meta">Only GET or POST allowed.</p></div>';
 	exit;
+}
+
+// pick the incoming source depending on method
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+	$src = $_GET;
+} else {
+	$src = $_POST;
 }
 
 function esc($s) { return htmlspecialchars(trim($s), ENT_QUOTES, 'UTF-8'); }
 
-$fullname = esc($_POST['fullname'] ?? '');
-$email = esc($_POST['email'] ?? '');
-$phone = esc($_POST['phone'] ?? '');
-$dob = esc($_POST['dob'] ?? '');
-$course = esc($_POST['course'] ?? '');
-$about = nl2br(esc($_POST['about'] ?? ''));
+$fullname = esc($src['fullname'] ?? '');
+$email = esc($src['email'] ?? '');
+$phone = esc($src['phone'] ?? '');
+$dob = esc($src['dob'] ?? '');
+$course = esc($src['course'] ?? '');
+$about = nl2br(esc($src['about'] ?? ''));
 
 // Simple server-side validation
 $errors = [];

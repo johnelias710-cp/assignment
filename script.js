@@ -16,10 +16,10 @@ return;
 
 // send via AJAX to submit.php, expect an HTML fragment back
 $.ajax({
-url: $(this).attr('action'),
-method: 'POST',
-data: $(this).serialize(),
-dataType: 'html'
+	url: $(this).attr('action'),
+	method: 'GET',
+	data: $(this).serialize(),
+	dataType: 'html'
 })
 .done(function(responseHtml){
 $('#result').html(responseHtml);
