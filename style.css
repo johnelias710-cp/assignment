@@ -1,0 +1,26 @@
+:root{
+--bg:#f5f7fb;
+--card:#ffffff;
+--accent:#3b82f6;
+--muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;background:var(--bg);color:#111}
+.container{max-width:760px;margin:36px auto;padding:22px}
+h1{text-align:center;margin-bottom:18px}
+form{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+.row{display:flex;flex-direction:column;margin-bottom:12px}
+label{font-size:14px;margin-bottom:6px;color:var(--muted)}
+input,textarea,select{padding:10px;border:1px solid #e6e9ef;border-radius:8px;font-size:14px}
+.actions{text-align:right}
+button{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer}
+button:disabled{opacity:0.6;cursor:not-allowed}
+.result-area{margin-top:18px}
+.card-result{background:#fff;padding:16px;border-radius:10px;box-shadow:0 4px 14px rgba(2,6,23,0.04)}
+.card-result h2{margin-top:0}
+.meta{color:var(--muted);font-size:13px}
+.key{font-weight:600}
+.value{margin-left:6px}
+
+
+@media(max-width:520px){.container{padding:12px}}
